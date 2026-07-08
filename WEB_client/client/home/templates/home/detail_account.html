@@ -1,0 +1,25 @@
+<!-- NO REALIZADO EN VIEW Y URL -->
+{% extends "home/base.html" %}
+{% block title %} DETAIL ACCOUNT VIEW {% endblock title %}
+    {% block content %}
+<div class="container mt-4">
+    <center><h2>Account Detail</h2></center>
+    <br>
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ account.id }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ account.name }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ account.status }}</td>
+        </tr>
+    </table>
+    <br>
+    <center><a href="{% url 'home:list_account' %}" class="btn btn-secondary">Back to List Account</a></center>
+</div>
+{% endblock content %}

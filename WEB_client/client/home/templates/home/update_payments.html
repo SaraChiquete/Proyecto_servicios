@@ -1,0 +1,20 @@
+{% extends "home/base.html" %}
+{% block title %} UPDATE PAYMENTS VIEW {% endblock title %}
+{% block content %}
+<div class="container mt-4">
+      <center><h2>Update Payment</h2></center><br>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="id_name" class="form-label">Payment Name</label>
+            <input type="text" 
+                   name="name" 
+                   id="id_name" 
+                   class="form-control" 
+                   value="{{ payment.name }}">
+        </div>
+        <button type="submit" class="btn btn-warning">Save</button>
+    </form>
+</div>
+{% endblock content %}
+

@@ -1,0 +1,34 @@
+{% extends "home/base.html" %}
+{% block title %} DETAIL BANK VIEW {% endblock title %}
+    {% block content %}
+<div class="container mt-4">
+    <center><h2>Bank Detail</h2></center><br>
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ bank.id }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ bank.name }}</td>
+        </tr>
+        <tr>
+            <th>Adress</th>
+            <td>{{ bank.address }}</td>
+        </tr>
+        <tr>
+            <th>Timestamp</th>
+            <td>{{ bank.timestamp }}</td>
+        </tr>
+        <tr>
+            <th>Updated</th>
+            <td>{{ bank.updated }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ bank.status }}</td>
+        </tr>
+    </table><br>
+    <center><a href="{% url 'home:list_banks' %}" class="btn btn-secondary">Back to List Banks </a></center>
+</div>
+{% endblock content %}

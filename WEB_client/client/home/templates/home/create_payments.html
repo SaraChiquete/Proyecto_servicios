@@ -1,0 +1,28 @@
+{% extends "home/base.html" %}
+{% block title %} CREATE PAYMENTS VIEW {% endblock title %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class = text-center > Create Payments </h2><br>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" name="name" id="name" required>
+            {for account in accounts }
+        </div>
+        <div class="mb-3">
+            <label for="accounts" class="form-label">Accounts</label>
+            <input type="text" class="form-control" name="accounts" id="accounts" placeholder="Example: 1,2">
+        </div>
+        {endfor}
+        <div class="mb-3">
+            <label for="created_by" class="form-label">Created by</label>
+            <input type="number" class="form-control" name="created_by" id="created_by" required>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-outline-success">Save</button>
+            <a href="{% url 'home:list_payments' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

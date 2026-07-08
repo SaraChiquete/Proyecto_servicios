@@ -1,0 +1,23 @@
+{% extends "home/base.html" %}
+{% block title %} CREATE BANK VIEW {% endblock title %}
+{% block content %}
+<center>
+<br><br>
+    <h2>Create Bank</h2>
+<br><br>
+<form action="" method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="id_name" class="form-label">Bank Name</label>
+        {{ form.name }}
+    </div>
+    <div class="mb-3">
+        <label for="id_address" class="form-label">Bank Address</label>
+        {{ form.address }}
+    </div>
+    <button type="submit" class="btn btn-outline-success">Save</button>
+    <a href="{% url 'home:list_banks' %}" class="btn btn-secondary">Cancel</a>
+{% endblock content%}
+</form>
+</center>
+

@@ -1,0 +1,36 @@
+{% extends "home/base.html" %}
+{% block title %} DETAIL PAYMENTS VIEW {% endblock title %}
+    {% block content %}
+<div class="container mt-4">
+    <h2 class="text-center">Payment Detail</h2><br>
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ payments.id }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ payments.name }}</td>
+        </tr>
+        <tr>
+            <th>Date Created</th>
+            <td>{{ payments.created_at }}</td>
+        </tr>
+        <tr>
+            <th>Created By</th>
+            <td>{{ payments.user_name }}</td>
+        </tr>
+        <tr>
+            <th>Accounts</th>
+            <td>
+                <ul class="list-unstyled">
+                    {% for acc in payments.accounts_detail %}
+                        <li>{{ acc.name }}</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+    </table><br>
+    <center><a href="{% url 'home:list_payments' %}" class="btn btn-secondary">Back to List Payments</a></center>
+</div>
+{% endblock content %}
